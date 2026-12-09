@@ -43,14 +43,14 @@ The project uses `Cust_Segmentation.csv`, which contains 850 customer records an
 7. Assign each customer to a cluster.
 8. Analyze the cluster means and create 2D and 3D visualizations.
 
-The silhouette analysis selects **2 clusters** for this dataset.
+The silhouette analysis selects **2 clusters** for this dataset. The final two-cluster model has a silhouette score of **0.3812**.
 
 ## Cluster Findings
 
 | Cluster | Typical profile | Observed average values |
 |---|---|---|
-| 0 | Established customers with higher income and more accumulated debt | Age: 42.58, Income: 94.38, Debt-income ratio: 14.02 |
-| 1 | Younger customers with lower income and lower debt levels | Age: 32.96, Income: 33.59, Debt-income ratio: 9.12 |
+| Higher-Income Segment | Established customers with higher income and more accumulated debt | 176 customers; Age: 42.59, Income: 95.44, Debt-income ratio: 14.20 |
+| Lower-Income Segment | Younger customers with lower income and lower debt levels | 674 customers; Age: 33.05, Income: 33.94, Debt-income ratio: 9.12 |
 
 These clusters provide a simple starting point for customer analysis. Cluster 0 generally represents higher-income customers, while cluster 1 represents lower-income customers who are typically younger and earlier in their careers.
 
@@ -95,10 +95,10 @@ Activate the virtual environment:
 source .venv/bin/activate
 ```
 
-Install the required packages:
+Install the pinned project dependencies:
 
 ```bash
-python -m pip install pandas numpy scikit-learn matplotlib seaborn jupyter
+python -m pip install -r requirements.txt
 ```
 
 Start Jupyter:
@@ -115,16 +115,15 @@ Open `Cust_Segmentation.ipynb` and run the cells in order.
 .
 ├── Cust_Segmentation.csv
 ├── Cust_Segmentation.ipynb
+├── customer_segments.csv
+├── requirements.txt
 └── README.md
 ```
 
 ## Future Improvements
 
-- Create a reproducible `requirements.txt` or `environment.yml`
 - Handle and evaluate the missing `Defaulted` values instead of excluding the column
 - Add per-cluster sample sizes and silhouette values
-- Export the clustered dataset for downstream use
-- Add principal component analysis for higher-dimensional visualization
 - Compare K-Means with other clustering algorithms
 - Add unit tests for the data-preprocessing workflow
 
