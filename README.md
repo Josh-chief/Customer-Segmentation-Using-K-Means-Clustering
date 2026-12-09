@@ -130,3 +130,7 @@ Open `Cust_Segmentation.ipynb` and run the cells in order.
 ## Author
 
 Created as a learning project in customer analytics and unsupervised machine learning.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
